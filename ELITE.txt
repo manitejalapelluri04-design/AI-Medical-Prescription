@@ -1,0 +1,80 @@
+class Prescription:
+    def __init__(self, medicine_name, dosage, frequency, duration, notes=None):
+        """
+        Initialize a Prescription object.
+        
+        :param medicine_name: str, name of the medicine
+        :param dosage: str, dosage information (e.g., '500 mg')
+        :param frequency: str, how often to take (e.g., 'twice a day')
+        :param duration: str, duration to take medicine (e.g., '7 days')
+        :param notes: str, optional additional instructions
+        """
+        self.medicine_name = medicine_name
+        self.dosage = dosage
+        self.frequency = frequency
+        self.duration = duration
+        self.notes = notes
+
+    def __str__(self):
+        prescription_info = (
+            f"Medicine: {self.medicine_name}\n"
+            f"Dosage: {self.dosage}\n"
+            f"Frequency: {self.frequency}\n"
+            f"Duration: {self.duration}\n"
+        )
+        if self.notes:
+            prescription_info += f"Notes: {self.notes}\n"
+        return prescription_info
+
+
+class PrescriptionManager:
+    def __init__(self):
+        self.prescriptions = []
+
+    def add_prescription(self, prescription):
+        if isinstance(prescription, Prescription):
+            self.prescriptions.append(prescription)
+        else:
+            raise ValueError("Only Prescription instances can be added.")
+
+    def show_all_prescriptions(self):
+        if not self.prescriptions:
+            print("No prescriptions available.")
+            return
+
+        for idx, prescription in enumerate(self.prescriptions, 1):
+            print(f"Prescription #{idx}:")
+            print(prescription)
+            print("-" * 30)
+
+
+# Example usage:
+def main():
+    manager = PrescriptionManager()
+
+    # Doctor adds some prescriptions
+    p1 = Prescription(
+        medicine_name="Amoxicillin",
+        dosage="500 mg",
+        frequency="3 times a day",
+        duration="7 days",
+        notes="Take after meals"
+    )
+
+    p2 = Prescription(
+        medicine_name="Paracetamol",
+        dosage="650 mg",
+        frequency="Every 6 hours",
+        duration="5 days",
+        notes="Do not exceed 4 doses per day"
+    )
+
+    manager.add_prescription(p1)
+    manager.add_prescription(p2)
+
+    # Show all prescriptions
+    manager.show_all_prescriptions()
+
+
+if __name__ == "__main__":
+    main()
